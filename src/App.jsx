@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
+import ChatBot from './components/ChatBot';
+import ChallengeForm from './components/ChallengeForm';
 import { ChevronRight, Sprout, Cpu, Users, TrendingUp, CheckCircle, Circle, Handshake, BookOpen, Code, TestTube, DollarSign, Rocket, FileText, Lightbulb, Package, Target, AlertCircle } from 'lucide-react';
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('roadmap');
   const [completedSteps, setCompletedSteps] = useState([]);
   const [selectedChallenge, setSelectedChallenge] = useState(null);
+  const [showForm, setShowForm] = useState(false);
 
   const roadmapSteps = [
     {
@@ -137,7 +140,7 @@ const App = () => {
     }
   ];
 
-  const challengeLibrary = [
+  const [challengeLibrary, setChallengeLibrary] = useState([
     {
       id: 1,
       category: '環境管理',
@@ -234,7 +237,13 @@ const App = () => {
       roi: '移動時間50%削減、異常への即座対応',
       successCase: '福岡の農家で複数圃場を効率管理、移動時間が1日2時間減'
     }
-  ];
+  ]);
+
+  const addChallenge = (challenge) => {
+    const id = Date.now();
+    setChallengeLibrary((prev) => [{ id, ...challenge }, ...prev]);
+    setShowForm(false);
+  };
 
   const toggleStepComplete = (stepId) => {
     if (completedSteps.includes(stepId)) {
@@ -480,12 +489,22 @@ const App = () => {
         {activeTab === 'challenges' && (
           <div className="space-y-6">
             <div className="bg-white rounded-2xl shadow-md border border-emerald-100 p-8">
-              <div className="mb-6">
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">農家の課題ライブラリ</h2>
-                <p className="text-gray-600">
-                  実際の農家が抱えている課題と、解決アプローチの例。パートナー農家を見つける時の参考に。
-                </p>
+
+              <div className="mb-6 flex items-start justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold text-gray-800 mb-2">農家の課題ライブラリ</h2>
+                  <p className="text-gray-600">
+                    実際の農家が抱えている課題と、解決アプローチの例。パートナー農家を見つける時の参考に。
+                  </p>
+                </div>
+                <div>
+                  <button onClick={() => setShowForm((s) => !s)} className="px-3 py-2 bg-emerald-600 text-white rounded-md">課題を追加</button>
+                </div>
               </div>
+
+              {showForm && (
+                <ChallengeForm onAdd={addChallenge} onCancel={() => setShowForm(false)} />
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {challengeLibrary.map((challenge) => (
@@ -646,6 +665,7 @@ const App = () => {
           </div>
         </div>
       </footer>
+      <ChatBot />
     </div>
   );
 };
