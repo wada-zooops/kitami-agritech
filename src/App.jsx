@@ -265,7 +265,7 @@ const App = () => {
               </div>
               <div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-emerald-700 to-lime-700 bg-clip-text text-transparent">
-                  AgriTech Co-Creation Platform
+                  AgriTech Startup Guide
                 </h1>
                 <p className="text-sm text-emerald-600 font-medium">農家と作り、農家に売る</p>
               </div>
